@@ -1,0 +1,146 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{fontspec}
+
+\defaultfontfeatures+{RawFeature={-liga,-dlig}}
+
+\IfFontExistsTF{Sylfaen}{\setmainfont{Sylfaen}[AutoFakeBold=2,AutoFakeSlant=0.2]}{\setmainfont[Scale=0.92]{DejaVu Serif}}
+
+\usepackage[left=2.5cm,right=2cm,top=2cm,bottom=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx,booktabs,xcolor}
+\usepackage{placeins,caption}
+\DeclareCaptionLabelSeparator{arm}{։\ }
+\captionsetup{labelsep=arm}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\makeatletter
+\AtBeginDocument{\@ifundefined{l@armenian}{}{\language=\l@armenian\relax\lefthyphenmin=2\righthyphenmin=2}}
+\makeatother
+\emergencystretch=.45\linewidth
+\linespread{1.15}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{2pt}
+
+\titleformat{\section}{\centering\Large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{16pt}{10pt}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+
+\makeatletter
+\renewcommand{\@addpunct}[1]{}
+\makeatother
+\newtheoremstyle{arm}{6pt}{6pt}{\itshape}{}{\bfseries}{։}{0.5em}{}
+\newtheoremstyle{armdef}{6pt}{6pt}{\normalfont}{}{\bfseries}{։}{0.5em}{}
+\theoremstyle{arm}
+\newtheorem{theorem}{Թեորեմ}
+\newtheorem{corollary}{Հետևանք}
+\newtheorem{lemma}{Լեմմա}
+\theoremstyle{armdef}
+\newtheorem{definition}{Սահմանում}
+\newtheorem{remark}{Դիտողություն}
+\newtheorem{example}{Օրինակ}
+\renewcommand{\proofname}{Ապացույց։}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\normalfont\topsep6\p@\@plus6\p@\relax
+  \trivlist\item[\hskip\labelsep\bfseries #1]\ignorespaces}{\endtrivlist\@endpefalse}
+\makeatother
+\renewcommand{\contentsname}{Բովանդակություն}
+\renewcommand{\refname}{Օգտագործված գրականություն}
+\renewcommand{\tablename}{Աղյուսակ}
+\renewcommand{\figurename}{Նկար}
+\numberwithin{equation}{section}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\lfoot{\ifnum\value{page}<3 \small Երևան 2026\fi}
+\cfoot{\thepage}
+
+\newcommand{\G}{\overline{G}}
+\newcommand{\dd}[2]{\dfrac{\partial #1}{\partial #2}}
+
+\newcommand{\ministry}{%
+  \begin{center}\bfseries
+    ՀԱՅԱՍՏԱՆԻ ՀԱՆՐԱՊԵՏՈՒԹՅԱՆ ԿՐԹՈՒԹՅԱՆ, ԳԻՏՈՒԹՅԱՆ,\\
+    ՄՇԱԿՈՒՅԹԻ ԵՎ ՍՊՈՐՏԻ ՆԱԽԱՐԱՐՈՒԹՅՈՒՆ\\[6pt]
+    ՀԱՅԱՍՏԱՆԻ ԱԶԳԱՅԻՆ ՊՈԼԻՏԵԽՆԻԿԱԿԱՆ ՀԱՄԱԼՍԱՐԱՆ\\[6pt]
+    ԿՄՖ \ Ֆ Ա Կ Ո Ւ Լ Տ Ե Տ\\[6pt]
+    ԱՄԲԻՈՆ՝ «ՄԱՍՆԱԳԻՏԱԿԱՆ ՄԱԹԵՄԱՏԻԿԱԿԱՆ ԿՐԹՈՒԹՅՈՒՆ»
+  \end{center}}
+
+\newcommand{\sigrow}[2]{%
+  \par\noindent #1\ \underline{\makebox[0.55\textwidth][l]{\ #2}}\par
+  \noindent\hspace*{4.2cm}{\footnotesize(ազգանուն, անուն, հայրանուն)\hspace{1.2cm}(ստորագրություն)}\par\medskip}
+
+\newcommand{\topicTitle}{Գծային էլիպսական հավասարման համար Դիրիխլեի խնդրի լուծման թվային մեթոդի մշակում և հետազոտում}
+\newcommand{\studentName}{Մովսիսյան Միլենա Վահանի}
+\newcommand{\supervisorName}{Բաբայան Արմենակ Հովհաննեսի}
+\newcommand{\headName}{Խուդոյան Տիգրան Մելիքի}
+
+\usepackage{pdfpages}
+\begin{document}
+
+\includepdf[pages={1,2},fitpaper=true,pagecommand={\thispagestyle{empty}}]{front_pages.pdf}
+
+\tableofcontents
+\newpage
+
+\phantomsection
+\section*{ՆԵՐԱԾՈՒԹՅՈՒՆ}
+
+\addcontentsline{toc}{section}{ՆԵՐԱԾՈՒԹՅՈՒՆ}
+
+\begingroup
+\setlength{\parskip}{2pt}
+\linespread{1.0}\fontsize{11}{13.5}\selectfont
+Մաթեմատիկական ֆիզիկայի բազմաթիվ խնդիրներ հանգում են մասնակի ածանցյալներով դիֆերենցիալ հավասարումների լուծմանը։ Այդպիսի խնդիրների շարքում կարևոր տեղ են զբաղեցնում էլիպսական հավասարումները, որոնք կիրառվում են ջերմահաղորդականության, դիֆուզիայի, էլեկտրաստատիկայի և մի շարք այլ ֆիզիկական գործընթացների մաթեմատիկական մոդելավորման մեջ։ Գործնական խնդիրների լուծման համար հաճախ անհրաժեշտ է ոչ միայն ուսումնասիրել համապատասխան դիֆերենցիալ հավասարման հատկությունները, այլև մշակել դրա լուծման արդյունավետ թվային մեթոդներ։
+
+
+Սույն աշխատանքում դիտարկվում է ուղղանկյուն տիրույթում գծային էլիպսական հավասարման համար Դիրիխլեի եզրային խնդիրը։ Խնդրի լուծման համար կիրառվում է վերջավոր տարբերությունների մեթոդը, որի միջոցով սկզբնական դիֆերենցիալ խնդիրը փոխարինվում է ցանցային խնդրով, որն էլ բերվում է գծային հանրահաշվական հավասարումների համակարգի։ Թվային փորձերն իրականացվում են Պուասոնի հավասարման համար՝ դիտարկելով նաև դրա մասնավոր դեպքը՝ Լապլասի հավասարումը։
+
+Աշխատանքի նպատակն է մշակել դիտարկվող Դիրիխլեի խնդրի լուծման թվային մեթոդ, տեսականորեն հիմնավորել ստացված ցանցային խնդրի կայունությունն ու զուգամիտությունը, ինչպես նաև ուսումնասիրել դրա լուծման համար կիրառվող թվային մեթոդների արդյունավետությունը։
+
+Նշված նպատակին հասնելու համար առաջադրվել են հետևյալ խնդիրները՝
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\setlength{\parsep}{0pt}
+\item ձևակերպել գծային էլիպսական հավասարման համար Դիրիխլեի եզրային խնդիրը և ուսումնասիրել դրա հիմնական հատկությունները,
+\item մաքսիմումի սկզբունքի միջոցով հիմնավորել խնդրի լուծման միակությունը և կայունությունը,
+\item կառուցել սկզբնական դիֆերենցիալ խնդրին համապատասխանող ցանցային խնդիրը և գնահատել մոտարկման սխալանքը,
+\item ապացուցել ցանցային խնդրի կայունությունն ու զուգամիտությունը,
+\item ստացված գծային հանրահաշվական հավասարումների համակարգի լուծման համար ուսումնասիրել և ծրագրային եղանակով իրագործել իտերացիոն մեթոդներ,
+\item իրականացնել թվային փորձեր Պուասոնի և Լապլասի հավասարումների համար և համեմատել ստացված արդյունքները տեսական գնահատականների հետ։
+\end{itemize}
+
+Աշխատանքը բաղկացած է հինգ բաժիններից։ Առաջին բաժնում ներկայացվում է խնդրի մաթեմատիկական ձևակերպումը, ուսումնասիրվում է մաքսիմումի սկզբունքը և դրա հետևանքները։ Երկրորդ բաժնում կառուցվում է ցանցային խնդիրը և գնահատվում դրա մոտարկման սխալանքը։ Երրորդ բաժնում ապացուցվում են ցանցային խնդրի կայունությունն ու զուգամիտությունը։ Չորրորդ բաժինը նվիրված է ստացված գծային հանրահաշվական համակարգի լուծման իտերացիոն մեթոդներին, ինչպես նաև դրանց համեմատությանը։ Հինգերորդ բաժնում ներկայացվում են թվային փորձերը, դրանց արդյունքները և համապատասխան եզրակացությունները։
+
+\par\endgroup
+
+\newpage
+
+\input{sec1}
+\newpage
+\input{sec2}
+\newpage
+\input{sec3}
+\newpage
+\input{sec4}
+\newpage
+\input{sec5}
+
+\newpage
+
+\begin{thebibliography}{9}
+\phantomsection
+\addcontentsline{toc}{section}{Օգտագործված գրականություն}
+\bibitem{sam} Самарский А. А., Гулин А. В., Численные методы, Москва, «Наука», 1989:
+\bibitem{bakh} Бахвалов Н. С., Жидков Н. П., Кобельков Г. М., Численные методы, Москва, «БИНОМ. Лаборатория знаний», 2004:
+\bibitem{mark} Markowich P. A., Applied Partial Differential Equations: A Visual Approach, Berlin, Springer, 2007:
+\bibitem{code} GitHub։\\
+\url{https://github.com/MilenaMovsisyan/linear_elliptic_dirichlet}
+\end{thebibliography}
+
+\end{document}
